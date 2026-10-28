@@ -152,7 +152,7 @@ function verifyToken($token) {
 define('KID_TOKEN_TTL', 10 * 365 * 24 * 3600); // 实质不过期，失效靠家长主动作废旧票
 define('PARENT_TOKEN_TTL_LONG', 30 * 24 * 3600); // 家长「记住我」：一个月翻一次月报，别死在登录页
 function kidAllowedActions() {
-    return ['redeem_kid_link', 'kid_status', 'kid_checkin', 'kid_redeem', 'kid_say'];
+    return ['redeem_kid_link', 'kid_status', 'kid_checkin', 'kid_redeem', 'kid_say', 'kid_add'];
 }
 function kidTokenVersion($pdo, $userId) {
     $stmt = $pdo->prepare('SELECT kid_token_version FROM users WHERE id = ? LIMIT 1');
@@ -463,6 +463,9 @@ switch ($action) {
         break;
     case 'kid_say':
         handleKidSay($pdo, $data);
+        break;
+    case 'kid_add':
+        handleKidAdd($pdo, $data);
         break;
     // ── 家长端月报（v1 的桥）──
     case 'monthly_report':
@@ -2885,11 +2888,59 @@ function handleKidStatus($pdo, $data) {
             'child_name' => $profile['name'] ?? '',
             'current_points' => (int)($profile['current_points'] ?? 0),
             'total_points' => (int)($profile['total_points'] ?? 0),
+            'streak' => kidOverallStreak($pdo, $kid['profile_id']),
             'flowers' => $flowers,
             'gifts' => $gifts
         ]);
     } catch (Exception $e) {
         sendError('Failed to load today', 500, $e->getMessage());
+    }
+}
+
+// 整体连续打卡天数（不限单朵花）：该孩子有打卡记录的连续天数（今天/昨天为锚）
+function kidOverallStreak($pdo, $profileId) {
+    $stmt = $pdo->prepare('SELECT DISTINCT checkin_date FROM checkins WHERE profile_id = ? AND checkin_date <= CURDATE() ORDER BY checkin_date DESC');
+    $stmt->execute([$profileId]);
+    $dates = $stmt->fetchAll(PDO::FETCH_COLUMN);
+    if (!$dates) return 0;
+    $set = array_flip($dates);
+    $anchor = date('Y-m-d');
+    if (!isset($set[$anchor])) {
+        $anchor = date('Y-m-d', strtotime('-1 day'));
+        if (!isset($set[$anchor])) return 0;
+    }
+    $streak = 0;
+    $cursor = new DateTime($anchor);
+    while (isset($set[$cursor->format('Y-m-d')])) {
+        $streak++;
+        $cursor->modify('-1 day');
+    }
+    return $streak;
+}
+
+// 娃自己记一笔（今天额外做的好事）：默认 +3，1–20 可调，立即计分，无家长确认
+function handleKidAdd($pdo, $data) {
+    $kid = requireKid($pdo, $data);
+    $description = isset($data['description']) ? trim($data['description']) : '';
+    if ($description === '') sendError('写一句刚刚做了什么吧', 400);
+    if (mb_strlen($description, 'UTF-8') > 200) $description = mb_substr($description, 0, 200, 'UTF-8');
+    $points = isset($data['points']) ? (int)$data['points'] : 3;
+    if ($points < 1) $points = 1;
+    if ($points > 20) $points = 20;
+    try {
+        $pdo->beginTransaction();
+        $stmt = $pdo->prepare('INSERT INTO behaviors (user_id, family_id, profile_id, description, points, dimension, effort_type, related_categories, wish_id) VALUES (?, ?, ?, ?, ?, NULL, NULL, NULL, NULL)');
+        $stmt->execute([$kid['user_id'], $kid['family_id'], $kid['profile_id'], $description, $points]);
+        $stmt = $pdo->prepare('UPDATE profiles SET current_points = GREATEST(0, current_points + ?), total_points = total_points + ?, updated_at = NOW() WHERE id = ? AND family_id = ?');
+        $stmt->execute([$points, $points, $kid['profile_id'], $kid['family_id']]);
+        $stmt = $pdo->prepare('SELECT current_points, total_points FROM profiles WHERE id = ? AND family_id = ?');
+        $stmt->execute([$kid['profile_id'], $kid['family_id']]);
+        $profile = $stmt->fetch();
+        $pdo->commit();
+        sendJson(['success' => true, 'current_points' => (int)$profile['current_points'], 'total_points' => (int)$profile['total_points']]);
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        sendError('Failed to add', 500, $e->getMessage());
     }
 }
 

@@ -79,13 +79,52 @@
   .kid-quick .qa-pts b{min-width:24px;text-align:center;font-size:15px}
   .kid-quick .qa-save{width:auto;padding:10px 16px;border:0;border-radius:14px;background:var(--brand,#4C6FFF);color:#fff;font-weight:800;font-size:15px}
   .kid-login{width:auto;margin-top:12px;padding:10px 20px;border:0;border-radius:14px;background:var(--brand,#4C6FFF);color:#fff;font-weight:800;font-size:15px}
+  /* 顶部三数：当前 / 累计 / 连续 */
+  .kid-stats{display:flex;gap:10px;margin-bottom:2px}
+  .kid-stats .s{flex:1;background:var(--surface,#fff);border:1px solid var(--border,#E4E7EC);border-radius:14px;padding:10px 4px;text-align:center}
+  .kid-stats .s .v{font-size:20px;font-weight:800;color:var(--brand,#4C6FFF)}
+  .kid-stats .s .l{font-size:11px;opacity:.55;margin-top:2px}
+  /* 临时记一笔（琥珀虚线卡） */
+  .kid-quickadd{display:flex;flex-direction:column;gap:10px}
+  .ka-card{width:100%;display:flex;align-items:center;gap:10px;padding:14px;border:2px dashed var(--accent,#F0A500);border-radius:16px;background:var(--surface,#fff);text-align:left;cursor:pointer;color:var(--accent,#F0A500);font-weight:800;font-size:15px;-webkit-tap-highlight-color:transparent}
+  .ka-card:active{transform:scale(.98)}
+  .ka-card .plus{width:28px;height:28px;border-radius:50%;background:var(--accent,#F0A500);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+  .ka-form{display:flex;flex-direction:column;gap:10px;padding:14px;border:2px dashed var(--accent,#F0A500);border-radius:16px;background:var(--surface,#fff)}
+  .ka-form[hidden]{display:none}
+  .ka-form input.desc{flex:1;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid var(--border,#E4E7EC);background:var(--surface,#fff)}
+  .ka-row{display:flex;align-items:center;gap:8px}
+  .ka-row .qa-pts{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .ka-row .qa-pts button{width:32px;height:36px;border:2px solid var(--border,#E4E7EC);background:var(--surface,#fff);border-radius:10px;font-size:18px;font-weight:800;color:var(--text,#1a1a1a)}
+  .ka-row .qa-pts b{min-width:26px;text-align:center;font-size:15px}
+  .ka-save{width:auto;padding:10px 18px;border:0;border-radius:14px;background:var(--accent,#F0A500);color:#fff;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
 <div id="app" class="kid-wrap" hidden>
   <div class="kid-title"><span id="childName">今天</span><span class="kid-points">⭐ <span id="points">0</span></span></div>
+  <div class="kid-stats">
+    <div class="s"><div class="v" id="stCur">0</div><div class="l">当前</div></div>
+    <div class="s"><div class="v" id="stTotal">0</div><div class="l">累计</div></div>
+    <div class="s"><div class="v" id="stStreak">0</div><div class="l">连续(天)</div></div>
+  </div>
   <div class="kid-sep kid-sep--today">今天要做的</div>
   <div id="flowers" class="kid-grid"></div>
+  <div id="quickAddWrap">
+    <div class="kid-sep">今天额外做的</div>
+    <div class="kid-quickadd">
+      <button type="button" class="ka-card" id="kaOpen"><span class="plus">+</span>记一笔</button>
+      <div class="ka-form" id="kaForm" hidden>
+        <input class="desc" id="kaDesc" type="text" maxlength="200" placeholder="刚刚做了什么好事？" autocomplete="off">
+        <div class="ka-row">
+          <span style="font-size:13px;opacity:.6">加分</span>
+          <span class="qa-pts">
+            <button type="button" id="kaMinus" aria-label="少一点">−</button><b id="kaPts">3</b><button type="button" id="kaPlus" aria-label="多一点">+</button>
+          </span>
+          <button type="button" class="ka-save" id="kaSave">记下来</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="giftsWrap" hidden>
     <div class="kid-sep">我能换</div>
     <div id="gifts" class="kid-grid"></div>
@@ -102,7 +141,7 @@
   </div>
   <div id="msg" class="kid-msg"></div>
   <div id="parentBar" class="kid-parentbar" hidden>
-    <button type="button" class="kid-parent" id="kidAddOne">记一笔</button>
+    <button type="button" class="kid-parent" id="kidAddOne" hidden>记一笔</button>
     <button type="button" class="kid-parent" id="kidParent">家长管理</button>
   </div>
   <div id="quickRow" class="kid-quick" hidden>
@@ -223,6 +262,9 @@
     if (!data || !data.success) throw new Error('加载失败');
     document.getElementById('childName').textContent = '今天';
     document.getElementById('points').textContent = data.current_points;
+    document.getElementById('stCur').textContent = data.current_points;
+    document.getElementById('stTotal').textContent = data.total_points;
+    document.getElementById('stStreak').textContent = data.streak || 0;
 
     var wrap = document.getElementById('flowers');
     if (!data.flowers || !data.flowers.length) {
@@ -302,6 +344,43 @@
   var parentBtn = document.getElementById('kidParent');
   if (parentBtn) {
     parentBtn.addEventListener('click', function () { location.href = 'index.html?manage=1'; });
+  }
+
+  // 孩子端「临时记一笔」：默认 +3，1–20 可调，立即计入（走 kid_add）
+  var kaOpen = document.getElementById('kaOpen');
+  var kaForm = document.getElementById('kaForm');
+  var kaDesc = document.getElementById('kaDesc');
+  var kaPts = document.getElementById('kaPts');
+  if (kaOpen && kaForm) {
+    kaOpen.addEventListener('click', function () {
+      kaForm.hidden = !kaForm.hidden;
+      if (!kaForm.hidden && kaDesc) kaDesc.focus();
+    });
+    document.getElementById('kaMinus').addEventListener('click', function () {
+      kaPts.textContent = Math.max(1, (parseInt(kaPts.textContent, 10) || 3) - 1);
+    });
+    document.getElementById('kaPlus').addEventListener('click', function () {
+      kaPts.textContent = Math.min(20, (parseInt(kaPts.textContent, 10) || 3) + 1);
+    });
+    document.getElementById('kaSave').addEventListener('click', async function () {
+      var text = (kaDesc.value || '').trim();
+      if (!text) { say('写一句刚刚做了什么吧', false); kaDesc.focus(); return; }
+      var pts = parseInt(kaPts.textContent, 10) || 3;
+      try {
+        var r = await call('kid_add', { description: text, points: pts });
+        if (r && typeof r.current_points === 'number') {
+          document.getElementById('points').textContent = r.current_points;
+          document.getElementById('stCur').textContent = r.current_points;
+          document.getElementById('stTotal').textContent = r.total_points;
+        }
+        kaDesc.value = '';
+        kaPts.textContent = '3';
+        kaForm.hidden = true;
+        say('记下了，+' + pts, true);
+      } catch (e) {
+        say(e.message || '没记上', false);
+      }
+    });
   }
 
   // 家长在第一屏直接记一笔（addBehavior 是家长常规接口，kid token 调会 403，所以只在家长模式出现）
