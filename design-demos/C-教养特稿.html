@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Rewards · 方向 C 教养特稿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111114; --paper:#FFFFFF; --wash:#F6F6F4;
+  --brand:#4A3AC0;            /* 文本级靛蓝（白底 AA） */
+  --brand-large:#6C5CE7;      /* 仅大字号使用 */
+  --amber:#F5A524; --amber-ink:#8A5300;
+  --rule:#111114;             /* 规则线 */
+  --link:#0000EE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Noto Sans SC',Helvetica,Arial,sans-serif;
+  background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;filter:grayscale(8%)}
+a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ── 顶栏：1px 规则线 + 报头 ── */
+.topbar{border-bottom:2px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:stretch;justify-content:space-between}
+.brandcell{display:flex;align-items:center;gap:12px;padding:16px 0;font-weight:900;font-size:1.15rem;letter-spacing:-.01em}
+.brandcell img{width:30px;height:30px}
+.topnav{display:flex;align-items:center;gap:0}
+.topnav a{color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:700;padding:0 16px;border-left:1px solid var(--rule);display:flex;align-items:center;min-height:56px}
+.topnav a:hover{background:var(--ink);color:#fff}
+.topnav a.cta{background:var(--brand);color:#fff;min-width:132px;justify-content:center}
+.topnav a.cta:hover{background:var(--ink)}
+
+/* ── 巨字报头 ── */
+.mast{border-bottom:1px solid var(--rule)}
+.mast .wrap{padding:56px 0 44px}
+h1{
+  font-weight:900;font-size:clamp(2.55rem,9.6vw,7.2rem);
+  line-height:.98;letter-spacing:-.035em;text-transform:uppercase;
+}
+h1 .zh{display:block;font-family:'Noto Sans SC',sans-serif;letter-spacing:-.02em}
+h1 .accent{color:var(--brand-large)}
+.mast-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:36px}
+.mast-lede{padding:22px 0;font-size:1.05rem;line-height:1.8;max-width:44em}
+.mast-lede b{font-weight:900}
+.byline{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule)}
+.byline span{font-size:.8rem;font-weight:700;letter-spacing:.08em;padding:10px 18px 10px 0;margin-right:18px;border-right:1px solid var(--rule)}
+.byline span:last-child{border-right:0}
+
+/* Hero 图：满幅、1px 边、无圆角 */
+.heroshot{border-bottom:1px solid var(--rule)}
+.heroshot img{width:100%;max-height:520px;object-fit:cover;object-position:top}
+.heroshot .cap{border-top:1px solid var(--rule);padding:10px 0;font-size:.8rem;color:#555;display:flex;justify-content:space-between}
+
+/* ── 模块化网格分区：1px 规则线分栏 ── */
+.band{border-bottom:1px solid var(--rule)}
+.band .wrap{display:grid;grid-template-columns:1fr}
+.cell{padding:40px 0;border-bottom:1px solid var(--rule)}
+.cell:last-child{border-bottom:0}
+.cell .tag{font-size:.78rem;font-weight:900;letter-spacing:.22em;color:var(--brand);margin-bottom:14px}
+.cell h2{font-weight:900;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.cell p{color:#333;max-width:40em}
+
+/* 数据表 */
+.datatable{width:100%;border-collapse:collapse}
+.datatable td{border-bottom:1px solid var(--rule);padding:20px 0;vertical-align:baseline}
+.datatable tr:last-child td{border-bottom:0}
+.datatable .k{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:#555;width:38%}
+.datatable .v{font-weight:900;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1}
+.datatable .v small{font-size:.85rem;font-weight:700;letter-spacing:.1em;color:#555;margin-left:10px}
+.datatable .v.amber{color:var(--amber-ink)}
+
+/* 三步：编号 + 规则线 */
+.steprow{display:grid}
+.step{border-bottom:1px solid var(--rule);padding:26px 0;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:baseline}
+.step:last-child{border-bottom:0}
+.step .no{font-weight:900;font-size:1.8rem;letter-spacing:-.03em;line-height:1;color:var(--brand-large)}
+.step b{display:block;font-weight:900;font-size:1.15rem;margin-bottom:4px}
+.step span{color:#333;font-size:.95rem}
+
+/* 功能图版 */
+.plates{display:grid}
+.plate{border-bottom:1px solid var(--rule);padding:28px 0}
+.plate:last-child{border-bottom:0}
+.plate img{border:1px solid var(--rule);width:100%}
+.plate .pcap{display:flex;justify-content:space-between;gap:14px;padding-top:12px;font-size:.86rem;flex-wrap:wrap}
+.plate .pcap b{font-weight:900}
+.plate .pcap span{color:#555}
+
+/* FAQ：编号清单 */
+.faqitem{border-bottom:1px solid var(--rule)}
+.faqitem:last-child{border-bottom:0}
+.faqitem summary{
+  cursor:pointer;list-style:none;display:grid;grid-template-columns:64px 1fr 24px;
+  gap:14px;align-items:baseline;padding:22px 0;font-weight:900;font-size:1.08rem;
+}
+.faqitem summary::-webkit-details-marker{display:none}
+.faqitem .qno{font-size:.9rem;color:var(--brand);letter-spacing:.1em}
+.faqitem summary::after{content:'+';font-weight:400;font-size:1.4rem;color:#555}
+.faqitem details[open] summary::after{content:'−'}
+.faqitem .ans{padding:0 0 24px 66px;color:#333;max-width:44em}
+@media (max-width:600px){.faqitem .ans{padding-left:0}}
+.faqitem details[open] .ans{display:block}
+
+/* 收尾：黑底反转 */
+.final{background:var(--ink);color:#fff}
+.final .wrap{padding:88px 20px}
+.final h2{font-weight:900;font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.03em;line-height:1.05;text-transform:uppercase}
+.final h2 .zh{display:block;font-family:'Noto Sans SC',sans-serif}
+.final p{color:#bbb;margin:22px 0 34px;font-size:1rem}
+.final a.cta-big{
+  display:inline-block;background:var(--amber);color:var(--amber-ink);
+  font-weight:900;font-size:1.1rem;text-decoration:none;
+  padding:18px 44px;border:2px solid var(--amber);
+}
+.final a.cta-big:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.final .ghost{margin-left:18px;color:#fff;text-decoration:underline;font-weight:700}
+
+/* 页脚 */
+footer{border-top:2px solid var(--rule);padding:22px 0 40px;font-size:.82rem;color:#555;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--brand)}
+
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (min-width:880px){
+  .band .wrap.two{grid-template-columns:1fr 1fr}
+  .band .wrap.two .cell{border-bottom:0;border-right:1px solid var(--rule);padding:44px 36px 44px 0}
+  .band .wrap.two .cell+.cell{border-right:0;padding:44px 0 44px 36px}
+  .mast-grid{grid-template-columns:1.6fr 1fr}
+  .mast-lede{border-right:1px solid var(--rule);padding-right:36px}
+  .mast-side{padding:22px 0 22px 36px;font-size:.92rem;color:#333}
+  .steprow{grid-template-columns:repeat(3,1fr);gap:0 36px}
+  .step{border-bottom:0;border-top:1px solid var(--rule);padding-top:22px}
+  .step:first-child{border-top:0}
+  .plates{grid-template-columns:1fr 1fr;gap:0 36px}
+  .plate{border-bottom:0}
+  .datatable .k{width:30%}
+}
+@media (max-width:879px){
+  .topnav a:not(.cta){display:none}
+  .cell{padding:32px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brandcell" href="#" style="text-decoration:none;color:inherit"><img src="../assets/kid-icon-512.png" alt="Star Rewards">STAR&nbsp;REWARDS</a>
+    <nav class="topnav">
+      <a href="#how">怎么玩</a>
+      <a href="#data">数据</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="login.html?mode=register">免费创建家庭 →</a>
+    </nav>
+  </div>
+</div>
+
+<!-- 巨字报头 -->
+<div class="mast">
+  <div class="wrap">
+    <h1><span class="zh">让孩子的好习惯</span><span class="accent">看得见、摸得着</span></h1>
+    <div class="mast-grid">
+      <div class="mast-leve"></div>
+      <div class="mast-lede">
+        <b>打卡挣积分，攒分换愿望。</b>八个成长方向对应成长之花的八片花瓣，孩子在哪个方向努力，哪片花瓣就会生长。家长共同记录，孩子主动成长——完全免费，无广告，无内购，浏览器打开就用。
+      </div>
+      <div class="mast-side">
+        <p><b>适用 3–12 岁</b> · 手机浏览器直接用，也可添加到主屏幕像 App 一样。支持多孩档案与中英双语。</p>
+      </div>
+    </div>
+    <div class="byline">
+      <span>完全免费</span><span>无广告 · 无内购</span><span>零安装</span><span>中英双语</span><span>家长共同记录</span>
+    </div>
+  </div>
+</div>
+
+<div class="heroshot">
+  <div class="wrap">
+    <img src="../assets/hero-illustration.jpg" alt="家长和孩子一起欣赏成长之花插画" fetchpriority="high">
+    <div class="cap"><span>成长之花：每一次打卡，都让花多开一瓣</span><span>STAR REWARDS · STELLAR.GAOCAIHK.COM</span></div>
+  </div>
+</div>
+
+<!-- 怎么玩：三步 -->
+<div class="band" id="how">
+  <div class="wrap two">
+    <div class="cell">
+      <div class="tag">HOW IT WORKS</div>
+      <h2>三步上手，不用看说明书</h2>
+      <p>定好目标，每天点一下打卡，攒够了就去换心愿。补卡窗口 7 天，漏掉的日子随时补上。</p>
+    </div>
+    <div class="cell">
+      <div class="steprow">
+        <div class="step reveal"><div class="no">1</div><div><b>定目标</b><span>70+ 目标模板，1 分钟设定</span></div></div>
+        <div class="step reveal"><div class="no">2</div><div><b>每日打卡</b><span>坚持挣积分，点亮成长之花</span></div></div>
+        <div class="step reveal"><div class="no">3</div><div><b>兑换愿望</b><span>积分换心愿，动力看得见</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 数据表 -->
+<div class="band" id="data">
+  <div class="wrap two">
+    <div class="cell">
+      <div class="tag">BY THE NUMBERS</div>
+      <h2>先看数字，再做决定</h2>
+      <p>没有隐藏收费，没有「解锁更多」。下面这些，注册那一刻就全部是你的。</p>
+    </div>
+    <div class="cell">
+      <table class="datatable">
+        <tr><td class="k">目标模板</td><td class="v">70<small>+ 个</small></td></tr>
+        <tr><td class="k">素养维度</td><td class="v">8<small>大方向</small></td></tr>
+        <tr><td class="k">成长徽章</td><td class="v">19<small>枚</small></td></tr>
+        <tr><td class="k">价格</td><td class="v amber">¥0<small>永久免费</small></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 功能图版 -->
+<div class="band">
+  <div class="wrap">
+    <div class="cell" style="border-bottom:1px solid var(--rule)">
+      <div class="tag">INSIDE THE APP</div>
+      <h2>产品长什么样，直接看</h2>
+    </div>
+    <div class="plates">
+      <div class="plate reveal">
+        <img src="../assets/flower-card.png" alt="成长总览：8 大素养方向">
+        <div class="pcap"><b>成长总览</b><span>8 大素养方向一眼可见，花瓣越长代表练得越多</span></div>
+      </div>
+      <div class="plate reveal">
+        <img src="../assets/shot-calendar.png" alt="打卡日历：每日坚持轨迹">
+        <div class="pcap"><b>打卡日历</b><span>坚持轨迹可视化，月度回顾</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="band" id="faq">
+  <div class="wrap">
+    <div class="cell" style="border-bottom:1px solid var(--rule)">
+      <div class="tag">FAQ</div>
+      <h2>家长最常问的五个问题</h2>
+    </div>
+    <div class="cell" style="padding-top:8px">
+      <details class="faqitem" open><summary><span class="qno">Q1</span>需要付费吗？</summary><div class="ans">完全免费，无需信用卡，无广告、无内购。</div></details>
+      <details class="faqitem"><summary><span class="qno">Q2</span>数据安全吗？</summary><div class="ans">成长记录仅家人可见，随时可导出或删除账号数据。</div></details>
+      <details class="faqitem"><summary><span class="qno">Q3</span>支持几个孩子？</summary><div class="ans">支持多孩档案，每个孩子独立积分与成长记录。</div></details>
+      <details class="faqitem"><summary><span class="qno">Q4</span>需要安装 App 吗？</summary><div class="ans">不用下载，手机浏览器打开即可，也可添加到主屏幕像 App 一样用。</div></details>
+      <details class="faqitem"><summary><span class="qno">Q5</span>支持其他语言吗？</summary><div class="ans">支持中文和 English，一键切换。</div></details>
+    </div>
+  </div>
+</div>
+
+<!-- 收尾 -->
+<div class="final">
+  <div class="wrap">
+    <h2><span class="zh">好习惯，从每天</span>一次打卡开始</h2>
+    <p>现在完全免费 —— 无广告、无内购、孩子界面零干扰</p>
+    <a class="cta-big" href="login.html?mode=register">免费开始 →</a>
+    <a class="ghost" href="login.html">已有账号，直接登录</a>
+  </div>
+</div>
+
+<footer class="wrap" style="border-top:2px solid var(--rule);max-width:1200px">
+  <span>STAR REWARDS · STELLAR.GAOCAIHK.COM</span>
+  <span><a href="guides.html">育儿指南</a> / <a href="login.html">登录</a></span>
+</footer>
+
+<script>
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>

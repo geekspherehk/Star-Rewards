@@ -14,305 +14,315 @@
     <link rel="icon" href="logo.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css?v=108">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
-        /* ── Landing v2：温暖人文 × 编辑式极简。全部走主站 token，无裸色值（暗部渐变除外） ── */
-        :root {
-            --lp-on-brand: #ffffff;
-            --lp-wrap: 1120px;
-            --lp-hero-1: clamp(2.5rem, 5.6vw, 4rem);
-            --lp-h2: clamp(1.75rem, 3.6vw, 2.75rem);
-            --lp-body-lg: clamp(1.0625rem, 1.6vw, 1.25rem);
+        /* ── Landing v3「糖果游戏场」：圆润亲和 + 可玩打卡演示 ──
+           糖果感用主站品牌色克制表达（靛蓝 + 琥珀），无新色相。
+           本块在 style.css 之后加载，同特异性下可覆盖全局规则。 */
+        :root{
+            --lp-ink:#1F2430; --lp-ink2:#565F6E;
+            --lp-brand:#6C5CE7; --lp-brand-deep:#5B4BD4; --lp-brand-soft:#EEEAFF;
+            --lp-candy:#F5A524; --lp-candy-soft:#FFF4E1; --lp-candy-ink:#8A5300;
+            --lp-mint:#1FA971;
+            --lp-paper:#FFFDF6; --lp-card:#FFFFFF; --lp-line:#F0EAE0;
+            --lp-r-lg:26px; --lp-r-xl:34px;
         }
-        body { background: var(--surface); }
-        .lp-wrap { max-width: var(--lp-wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+        body.lp-body{
+            font-family:'Baloo 2','Noto Sans SC',system-ui,sans-serif;
+            background:var(--lp-paper); color:var(--lp-ink); line-height:1.6; font-size:16px;
+        }
+        .lp-wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 
         /* ── 顶栏 ── */
-        .lp-nav { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-3) 0; }
-        .lp-nav-links { display: flex; align-items: center; gap: var(--sp-4); font-size: var(--fs-base); }
-        .lp-nav-links a { color: var(--text-2); text-decoration: none; transition: color .15s ease; }
-        .lp-nav-links a:hover { color: var(--brand); }
-        .lp-nav-links a.lp-cta-pill,
-        .lp-nav-links a.lp-cta-pill:hover { color: var(--lp-on-brand); text-decoration: none; }
-        .lp-cta-pill { background: var(--brand); color: var(--lp-on-brand); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-weight: 700; text-decoration: none; font-size: var(--fs-base); transition: transform .15s ease, filter .15s ease; }
-        .lp-cta-pill:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .lp-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+        .lp-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--lp-ink);text-decoration:none}
+        .lp-logo img{width:34px;height:34px;border-radius:10px}
+        .lp-nav-right{display:flex;align-items:center;gap:14px}
+        .lp-nav-right .lp-login{font-weight:700;color:var(--lp-ink2);padding:10px 6px;text-decoration:none}
+        .lp-btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:9px;
+            font-family:inherit;font-weight:800;font-size:1.05rem;color:#fff;
+            background:var(--lp-brand);border:none;cursor:pointer;
+            padding:15px 30px;border-radius:999px;text-decoration:none;
+            box-shadow:0 5px 0 var(--lp-brand-deep);
+            transition:transform .08s ease,box-shadow .08s ease,filter .15s ease;
+        }
+        .lp-btn:hover{filter:brightness(1.04);color:#fff}
+        .lp-btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--lp-brand-deep)}
+        .lp-btn.lp-candy{background:var(--lp-candy);color:var(--lp-candy-ink);box-shadow:0 5px 0 #D98E0E}
+        .lp-btn.lp-candy:active{box-shadow:0 0 0 #D98E0E}
+        .lp-btn.lp-big{font-size:1.18rem;padding:18px 38px}
 
-        /* ── Hero：白底 + 品牌色呼吸光晕，超大字阶 ── */
-        .lp-hero {
-            position: relative;
-            padding: clamp(var(--sp-7), 8vw, var(--sp-8)) 0 var(--sp-7);
+        /* ── Hero ── */
+        .lp-hero{position:relative;padding:26px 0 70px}
+        .lp-hero-grid{display:grid;gap:46px;align-items:center}
+        .lp-kicker{
+            display:inline-flex;align-items:center;gap:8px;background:var(--lp-brand-soft);
+            color:var(--lp-brand-deep);font-weight:800;font-size:.92rem;
+            padding:8px 18px;border-radius:999px;margin-bottom:20px;
         }
-        .lp-hero::before {
-            content: '';
-            position: absolute; inset: -140px -30% auto;
-            height: 560px;
-            background:
-                radial-gradient(560px 320px at 22% 20%, rgba(108, 92, 231, .10), transparent 68%),
-                radial-gradient(520px 300px at 82% 12%, rgba(245, 165, 36, .12), transparent 70%);
-            background:
-                radial-gradient(560px 320px at 22% 20%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 68%),
-                radial-gradient(520px 300px at 82% 12%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
-            pointer-events: none;
+        .lp-hero h1{font-weight:900;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.16;letter-spacing:-.01em;text-wrap:balance;margin:0;color:var(--lp-ink);position:relative;isolation:isolate}
+        .lp-hero h1 .hi{color:var(--lp-brand);position:relative;white-space:nowrap}
+        .lp-hero h1 .hi::after{
+            content:'';position:absolute;left:-2px;right:-2px;bottom:3px;height:10px;
+            background:var(--lp-candy-soft);z-index:-1;border-radius:5px;
         }
-        .lp-hero-grid { position: relative; display: grid; gap: var(--sp-7); align-items: center; }
-        .lp-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: var(--brand-soft); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); color: var(--brand); font-size: var(--fs-sm); font-weight: 700; padding: 6px var(--sp-3); border-radius: var(--r-pill); margin-bottom: var(--sp-4); border: 1px solid var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 16%, transparent); }
-        .lp-hero h1 { font-size: var(--lp-hero-1); font-weight: 800; line-height: 1.14; letter-spacing: -.022em; margin: 0 0 var(--sp-4); color: var(--text); text-wrap: balance; }
-        .lp-hero h1 em { font-style: normal; color: var(--brand); }
-        .lp-hero-sub { font-size: var(--lp-body-lg); color: var(--text-2); line-height: 1.75; margin: 0 0 var(--sp-5); max-width: 34em; text-wrap: pretty; }
-        .lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); padding: 14px var(--sp-6); border-radius: var(--r-pill); font-weight: 700; font-size: var(--fs-md); text-decoration: none; transition: transform .16s ease, filter .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease; }
-        .lp-btn--primary { background: var(--brand); color: var(--lp-on-brand); box-shadow: var(--sh-md); box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 32%, transparent); }
-        .lp-btn--primary:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: var(--sh-lg); box-shadow: 0 12px 30px color-mix(in srgb, var(--brand) 38%, transparent); }
-        .lp-btn--primary:active { transform: translateY(0); }
-        .lp-btn--ghost { border: 1.5px solid var(--border); color: var(--text); background: var(--surface); }
-        .lp-btn--ghost:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
-        .lp-btn-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+        .lp-hero-sub{font-size:1.16rem;color:var(--lp-ink2);margin:20px 0 28px;max-width:30em;line-height:1.85}
+        .lp-free-list{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;margin:24px 0 0;padding:0}
+        .lp-free-list li{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:var(--lp-ink2);background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+        .lp-free-list svg{width:18px;height:18px;color:var(--lp-mint);flex:0 0 auto}
 
-        /* 免费承诺三条（勾选式）—— li 需显式重置主站全局 li 卡片样式 */
-        .lp-free-list { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
-        .lp-free-list li { display: inline-flex; align-items: center; justify-content: flex-start; gap: 7px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0; }
-        .lp-free-list svg { width: 15px; height: 15px; color: var(--brand); flex: 0 0 auto; }
+        /* 可玩的打卡演示 —— 签名交互 */
+        .lp-demo{
+            margin-top:34px;background:var(--lp-card);border:2px solid var(--lp-line);
+            border-radius:var(--lp-r-lg);padding:22px 24px;max-width:480px;
+            box-shadow:0 10px 30px rgba(108,92,231,.08);
+        }
+        .lp-demo-title{font-weight:800;font-size:.95rem;color:var(--lp-ink2);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+        .lp-demo-title .dot{width:9px;height:9px;border-radius:50%;background:var(--lp-mint);animation:lp-pulse 1.6s infinite}
+        @keyframes lp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+        .lp-demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        .lp-demo-score{
+            margin-left:auto;background:var(--lp-candy-soft);color:var(--lp-candy-ink);
+            font-weight:800;font-size:1.05rem;padding:9px 18px;border-radius:999px;
+            position:relative;min-width:72px;text-align:center;transition:transform .12s ease;
+        }
+        .lp-demo-score.bump{transform:scale(1.12)}
+        .lp-chip{
+            font-family:inherit;font-weight:800;font-size:1rem;color:var(--lp-ink);
+            background:var(--lp-paper);border:2px solid var(--lp-line);cursor:pointer;
+            padding:12px 20px;border-radius:18px;width:auto; /* 覆盖移动端全局 button{width:100%} */
+            box-shadow:0 4px 0 var(--lp-line);
+            transition:transform .08s,box-shadow .08s,border-color .15s;
+            display:inline-flex;align-items:center;gap:8px;
+        }
+        .lp-chip:hover{border-color:var(--lp-brand)}
+        .lp-chip:active{transform:translateY(4px);box-shadow:0 0 0 var(--lp-line)}
+        .lp-chip.done{border-color:var(--lp-mint);color:var(--lp-mint)}
+        .lp-chip.done svg{color:var(--lp-mint)}
+        .lp-chip svg{width:18px;height:18px;color:var(--lp-brand);flex:0 0 auto}
+        .lp-pop{
+            position:absolute;right:10px;top:-6px;font-weight:800;color:var(--lp-candy-ink);
+            pointer-events:none;animation:lp-rise .9s ease forwards;font-size:1rem;
+        }
+        @keyframes lp-rise{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 
-        /* Hero 视觉：真实产品图 + 浮动数据片 */
-        .lp-hero-visual { position: relative; }
-        .lp-hero-visual::before {
-            content: '';
-            position: absolute; inset: 8% -4% -6%;
-            background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 14%, transparent), transparent);
-            filter: blur(8px);
+        /* Hero 视觉 + 徽章行（不压图，消除重叠） */
+        .lp-hero-visual{position:relative}
+        .lp-hero-frame{
+            border-radius:var(--lp-r-xl);border:2px solid var(--lp-line);overflow:hidden;
+            box-shadow:0 24px 60px rgba(108,92,231,.14);background:#fff;
         }
-        .lp-hero-shot {
-            position: relative;
-            border-radius: var(--r-xl);
-            border: 1px solid var(--border);
-            box-shadow: var(--sh-xl);
-            width: 100%; display: block;
-            background: var(--surface);
+        .lp-hero-frame img{width:100%;display:block}
+        .lp-chip-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+        .lp-badge-chip{
+            display:inline-flex;align-items:center;gap:8px;
+            background:#fff;border:2px solid var(--lp-line);border-radius:999px;
+            padding:10px 18px;font-weight:800;font-size:.98rem;
+            box-shadow:0 8px 20px rgba(31,36,48,.08);
+            animation:lp-float 4.6s ease-in-out infinite;
         }
-        .lp-chip {
-            position: absolute;
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--surface); color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: var(--r-pill);
-            padding: 8px 14px;
-            font-size: var(--fs-sm); font-weight: 700;
-            box-shadow: var(--sh-md);
-            animation: lp-float 5.2s ease-in-out infinite;
-        }
-        .lp-chip svg { width: 16px; height: 16px; }
-        .lp-chip--flower { top: -16px; right: 6%; color: var(--brand); }
-        .lp-chip--points { bottom: -14px; left: 4%; color: var(--accent); animation-delay: -2.6s; }
-        @keyframes lp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        .lp-badge-chip svg{width:18px;height:18px}
+        .lp-badge-chip.b1{color:var(--lp-brand)}
+        .lp-badge-chip.b2{color:var(--lp-candy-ink);animation-delay:-2.3s}
+        @keyframes lp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-        /* 数据条：真实数字 */
-        .lp-stats {
-            position: relative;
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: var(--sp-3);
-            margin: var(--sp-7) 0 0;
-            padding: var(--sp-4) 0;
-            border-top: 1px solid var(--border);
+        /* 数据带 */
+        .lp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+        .lp-stat{
+            background:var(--lp-card);border:2px solid var(--lp-line);border-radius:var(--lp-r-lg);
+            text-align:center;padding:26px 12px;
         }
-        .lp-stat { text-align: center; }
-        .lp-stat b { display: block; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; color: var(--text); letter-spacing: -.02em; }
-        .lp-stat b em { font-style: normal; color: var(--brand); }
-        .lp-stat span { font-size: var(--fs-sm); color: var(--text-2); }
+        .lp-stat b{display:block;font-size:2.1rem;font-weight:800;color:var(--lp-brand);line-height:1.1}
+        .lp-stat b em{font-style:normal}
+        .lp-stat span{font-weight:700;font-size:.92rem;color:var(--lp-ink2)}
 
-        /* ── 成长之花：暖米色浅段（与 hero 插画同族底色），大图主证 ── */
-        .lp-flower {
-            margin-top: var(--sp-8);
-            background: #FBF6EC;
-            padding: clamp(var(--sp-8), 9vw, 96px) 0;
+        /* ── 段落通用 ── */
+        .lp-section{padding:88px 0 0}
+        .lp-sec-head{max-width:560px;margin-bottom:44px}
+        .lp-sec-head h2{font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.22;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:var(--lp-ink)}
+        .lp-sec-head p{font-size:1.1rem;color:var(--lp-ink2);margin:12px 0 0;line-height:1.8}
+
+        /* 成长之花：浅暖段 */
+        .lp-flower-band{background:var(--lp-candy-soft);border-radius:var(--lp-r-xl);padding:clamp(34px,6vw,64px);display:grid;gap:40px;align-items:center}
+        .lp-flower-band .txt h2{font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.22;margin:0 0 14px;text-wrap:balance;color:var(--lp-ink)}
+        .lp-flower-band .txt p{font-size:1.1rem;color:var(--lp-ink2);line-height:1.85;max-width:30em;margin:0}
+        .lp-flower-band .txt .lp-kicker{background:#fff;border:2px solid var(--lp-line)}
+        .lp-flower-band .pic{background:#fff;border:2px solid var(--lp-line);border-radius:var(--lp-r-lg);overflow:hidden;box-shadow:0 14px 36px rgba(138,83,0,.10)}
+        .lp-flower-band .pic img{width:100%;display:block}
+
+        /* 三步 */
+        .lp-steps{display:grid;gap:18px}
+        .lp-step{
+            background:var(--lp-card);border:2px solid var(--lp-line);border-radius:var(--lp-r-lg);
+            padding:30px 28px;
         }
-        .lp-flower-grid { display: grid; gap: var(--sp-6); align-items: center; }
-        .lp-flower h2 { font-size: var(--lp-h2); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 var(--sp-3); color: var(--text); text-wrap: balance; }
-        .lp-flower p { font-size: var(--lp-body-lg); line-height: 1.8; color: var(--text-2); margin: 0; max-width: 30em; text-wrap: pretty; }
-        .lp-flower-shot {
-            border-radius: var(--r-lg);
-            border: 1px solid var(--border);
-            box-shadow: var(--sh-lg);
-            width: 100%; display: block;
-            background: var(--surface);
+        .lp-step .num{
+            width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+            font-weight:800;font-size:1.3rem;color:#fff;margin-bottom:18px;
         }
+        .lp-step:nth-child(1) .num{background:var(--lp-brand);box-shadow:0 4px 0 var(--lp-brand-deep)}
+        .lp-step:nth-child(2) .num{background:var(--lp-mint);box-shadow:0 4px 0 #15895E}
+        .lp-step:nth-child(3) .num{background:var(--lp-candy);box-shadow:0 4px 0 #D98E0E;color:var(--lp-candy-ink)}
+        .lp-step b{display:block;font-size:1.2rem;margin-bottom:6px;color:var(--lp-ink)}
+        .lp-step span{color:var(--lp-ink2);font-size:1rem}
 
-        /* ── 通用 section 节奏 ── */
-        .lp-section { padding: clamp(var(--sp-8), 9vw, 96px) 0 0; }
-        .lp-head { max-width: 620px; margin-bottom: var(--sp-6); }
-        .lp-head h2 { font-size: var(--lp-h2); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 var(--sp-3); color: var(--text); text-wrap: balance; }
-        .lp-head p { font-size: var(--lp-body-lg); color: var(--text-2); line-height: 1.7; margin: 0; text-wrap: pretty; }
-
-        /* 三步：排版时间线（超大品牌色序号，桌面端贯穿线） */
-        .lp-steps { display: grid; gap: var(--sp-6); counter-reset: step; position: relative; }
-        .lp-step { position: relative; counter-increment: step; }
-        .lp-step::before {
-            content: '0' counter(step);
-            display: block;
-            font-size: clamp(2.4rem, 3.4vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -.03em;
-            line-height: 1;
-            color: var(--brand);
-            margin-bottom: var(--sp-3);
+        /* 功能大图 */
+        .lp-shot{
+            border-radius:var(--lp-r-xl);border:2px solid var(--lp-line);overflow:hidden;
+            box-shadow:0 18px 50px rgba(31,36,48,.10);background:#fff;
         }
-        .lp-step-body b { display: block; font-size: var(--fs-lg); color: var(--text); margin: 0 0 6px; }
-        .lp-step-body span { font-size: var(--fs-base); color: var(--text-2); line-height: 1.7; }
-
-        /* 功能：真实产品截图 bento 卡（无图标） */
-        .lp-feats { display: grid; gap: var(--sp-4); }
-        .lp-shot-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
-        .lp-shot-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
-        .lp-shot-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; object-position: center top; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-        .lp-shot-body { padding: var(--sp-5); }
-        .lp-shot-body b { font-size: var(--fs-md); color: var(--text); display: block; margin-bottom: 6px; }
-        .lp-shot-body span { font-size: var(--fs-sm); color: var(--text-2); line-height: 1.7; }
-        .lp-feat-more { margin: var(--sp-4) 0 0; font-size: var(--fs-sm); color: var(--text-2); }
+        .lp-shot img{width:100%;display:block}
+        .lp-shot-cap{display:flex;gap:12px;align-items:baseline;padding:22px 28px;border-top:2px solid var(--lp-line);flex-wrap:wrap}
+        .lp-shot-cap b{font-size:1.1rem;color:var(--lp-ink)}
+        .lp-shot-cap span{color:var(--lp-ink2);font-size:.98rem}
 
         /* FAQ */
-        .lp-faq { display: flex; flex-direction: column; gap: var(--sp-2); max-width: 760px; }
-        .lp-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); transition: border-color .15s ease; }
-        .lp-faq details:hover, .lp-faq details[open] { border-color: color-mix(in srgb, var(--brand) 35%, var(--border)); }
-        .lp-faq summary { font-weight: 700; font-size: var(--fs-base); color: var(--text); cursor: pointer; }
-        .lp-faq p { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--text-2); line-height: 1.75; }
+        .lp-faq{max-width:760px;display:flex;flex-direction:column;gap:12px}
+        .lp-faq details{background:var(--lp-card);border:2px solid var(--lp-line);border-radius:20px;padding:18px 24px}
+        .lp-faq details[open]{border-color:var(--lp-brand)}
+        .lp-faq summary{font-weight:800;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--lp-ink)}
+        .lp-faq summary::-webkit-details-marker{display:none}
+        .lp-faq summary::after{content:'+';font-size:1.4rem;color:var(--lp-brand);transition:transform .2s;flex:0 0 auto}
+        .lp-faq details[open] summary::after{transform:rotate(45deg)}
+        .lp-faq p{margin:12px 0 0;color:var(--lp-ink2)}
 
-        /* CTA 收尾条 */
-        .lp-final { margin: clamp(var(--sp-8), 9vw, 96px) 0 0; text-align: center; padding: clamp(var(--sp-7), 7vw, 72px) var(--sp-5); background: var(--surface-2); border-radius: var(--r-xl); }
-        .lp-final h2 { font-size: var(--lp-h2); font-weight: 800; letter-spacing: -.02em; margin: 0 0 var(--sp-3); color: var(--text); }
-        .lp-final p { font-size: var(--fs-md); color: var(--text-2); margin: 0 0 var(--sp-5); }
+        /* 收尾 */
+        .lp-final{margin:96px 0 0;background:var(--lp-brand-soft);border-radius:var(--lp-r-xl);text-align:center;padding:72px 26px}
+        .lp-final h2{font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0 0 14px;text-wrap:balance;color:var(--lp-ink)}
+        .lp-final p{color:var(--lp-ink2);font-size:1.08rem;margin:0 0 30px}
 
-        .lp-footer { margin-top: var(--sp-8); padding: var(--sp-5) 0 var(--sp-7); border-top: 1px solid var(--border); }
-        .lp-footer-links { display: flex; flex-wrap: wrap; gap: var(--sp-4); font-size: var(--fs-sm); margin-bottom: var(--sp-2); }
-        .lp-footer-links a { color: var(--brand); text-decoration: none; }
-        .lp-footer-links a:hover { text-decoration: underline; }
-        .lp-footer p { font-size: var(--fs-sm); color: var(--text-2); margin: 0; }
+        .lp-footer{margin-top:80px;padding:34px 0 44px;border-top:2px solid var(--lp-line);color:var(--lp-ink2);font-size:.92rem;font-weight:600}
+        .lp-footer-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+        .lp-footer-links a{color:var(--lp-brand-deep);font-weight:700;text-decoration:none}
+        .lp-footer-links a:hover{text-decoration:underline}
 
-        /* 入场动效：渐显上移（尊重 reduced-motion） */
-        .lp-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-        .lp-reveal.is-in { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .lp-reveal { opacity: 1; transform: none; transition: none; }
-            .lp-chip { animation: none; }
+        /* 语言选择器融入顶栏 */
+        .lp-nav .lang-select{height:auto;padding:8px 10px;font-size:.92rem}
+
+        /* 入场 */
+        .lp-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+        .lp-reveal.is-in{opacity:1;transform:none}
+        @media (prefers-reduced-motion:reduce){.lp-reveal{opacity:1;transform:none;transition:none}.lp-badge-chip,.lp-demo-title .dot{animation:none}}
+
+        @media (min-width:860px){
+            .lp-hero-grid{grid-template-columns:1.02fr .98fr}
+            .lp-steps{grid-template-columns:repeat(3,1fr)}
+            .lp-stats{gap:18px}
+            .lp-flower-band{grid-template-columns:1fr 1.1fr;gap:56px}
         }
-
-        /* ── 平板及以上 ── */
-        @media (min-width: 760px) {
-            .lp-hero-grid { grid-template-columns: 1.08fr .92fr; gap: var(--sp-7); }
-            .lp-steps { grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); }
-            .lp-steps::before { content: ''; position: absolute; top: 24px; left: 0; right: 0; height: 2px; background: var(--border); }
-            .lp-step::before { display: inline-block; position: relative; z-index: 1; background: var(--surface); padding: 0 var(--sp-4) 0 0; font-size: 2.6rem; }
-            .lp-feats { grid-template-columns: repeat(2, 1fr); }
-            .lp-flower-grid { grid-template-columns: 1.05fr .95fr; gap: var(--sp-8); }
+        @media (max-width:859px){
+            .lp-stats{grid-template-columns:repeat(2,1fr)}
+            .lp-nav-right .lp-login{display:none}
+            .lp-section{padding:64px 0 0}
+            .lp-hero{padding-bottom:52px}
         }
-        @media (max-width: 759px) {
-            .lp-stats { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp-4); }
-            .lp-nav-links a.lp-hide-m { display: none; }
+        @media (max-width:759px){
+            .lp-hide-m{display:none}
         }
     </style>
 </head>
-<body>
-    <header class="app-topbar">
-        <div class="lp-wrap lp-nav" style="padding-top:0;padding-bottom:0;">
-            <div class="brand">
-                <img src="logo.svg" alt="Star Rewards" class="brand-logo">
-                <span class="brand-name">Star Rewards</span>
-            </div>
-            <div class="lp-nav-links">
-                <a href="#how" class="lp-hide-m" data-i18n="land.navFeatures">功能</a>
-                <a href="#faq" class="lp-hide-m" data-i18n="land.navFaq">常见问题</a>
-                <select id="language-selector" class="lang-select" onchange="setLanguage(this.value)">
-                    <option value="zh">中文</option>
-                    <option value="en">EN</option>
-                </select>
-                <a class="lp-cta-pill" href="login.html?mode=login" data-i18n="land.navLogin">免费登录</a>
-            </div>
+<body class="lp-body">
+    <header class="lp-wrap lp-nav">
+        <a class="lp-logo" href="index.html"><img src="assets/kid-icon-512.png" alt="Star Rewards">Star Rewards</a>
+        <div class="lp-nav-right">
+            <a href="#how" class="lp-hide-m" style="font-weight:700;color:var(--lp-ink2);text-decoration:none" data-i18n="land.navFeatures">功能</a>
+            <a href="#faq" class="lp-hide-m" style="font-weight:700;color:var(--lp-ink2);text-decoration:none" data-i18n="land.navFaq">常见问题</a>
+            <select id="language-selector" class="lang-select" onchange="setLanguage(this.value)">
+                <option value="zh">中文</option>
+                <option value="en">EN</option>
+            </select>
+            <a class="lp-login" href="login.html?mode=login" data-i18n="land.navLogin">免费登录</a>
+            <a class="lp-btn" href="login.html?mode=register" data-i18n="land.ctaStart">免费创建家庭</a>
         </div>
     </header>
 
     <main>
         <!-- ── Hero ── -->
-        <section class="lp-hero lp-wrap">
+        <section class="lp-wrap lp-hero">
             <div class="lp-hero-grid">
                 <div>
-                    <span class="lp-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.heroEyebrow">完全免费 · 无需安装</span></span>
-                    <h1 data-i18n="land.heroTitle">让孩子的好习惯，<em>看得见</em>、摸得着</h1>
-                    <p class="lp-hero-sub" data-i18n="land.heroSub">打卡挣积分，攒分换愿望，8 大素养全面成长。家长共同记录，孩子主动成长。</p>
-                    <div class="lp-btn-row">
-                        <a class="lp-btn lp-btn--primary" href="login.html?mode=register" data-i18n="land.ctaStart">免费创建家庭</a>
-                        <a class="lp-btn lp-btn--ghost" href="#how" data-i18n="land.ctaHow">看看怎么玩</a>
-                    </div>
+                    <span class="lp-kicker" data-i18n="land.heroEyebrow">完全免费 · 无需安装</span>
+                    <h1><span data-i18n="land.heroA">让孩子的好习惯，</span><span class="hi" data-i18n="land.heroB">看得见</span><span data-i18n="land.heroC">、摸得着</span></h1>
+                    <p class="lp-hero-sub" data-i18n="land.heroSub">打卡挣积分，攒分换愿望。孩子在「今天」页轻轻一按，好习惯就点亮一片花瓣——家长共同记录，孩子主动成长。</p>
+                    <a class="lp-btn lp-big" href="login.html?mode=register" data-i18n="land.ctaStart">免费创建家庭</a>
                     <ul class="lp-free-list">
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree1">完全免费 · 无广告无内购</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree2">家长共同记录</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree3">浏览器直接用，无需安装</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree1">完全免费 · 无广告无内购</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree2">家长共同记录</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree3">浏览器直接用，无需安装</span></li>
                     </ul>
+
+                    <!-- 签名交互：可玩的打卡演示 -->
+                    <div class="lp-demo" id="demo">
+                        <div class="lp-demo-title"><span class="dot"></span><span data-i18n="land.demoTitle">试一下：点一个今天做到的事</span></div>
+                        <div class="lp-demo-row">
+                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg><span data-i18n="land.demo1">主动整理书包</span></button>
+                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="land.demo2">自主阅读 20 分钟</span></button>
+                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg><span data-i18n="land.demo3">自己收拾玩具</span></button>
+                            <span class="lp-demo-score" id="lp-score" data-i18n="land.demoScore0">0 分</span>
+                        </div>
+                    </div>
                 </div>
+
                 <div class="lp-hero-visual">
-                    <img class="lp-hero-shot" src="assets/hero-illustration.jpg" alt="家长和孩子一起欣赏成长之花插画" fetchpriority="high">
-                    <span class="lp-chip lp-chip--flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 0 4 1.8 4 4 0 .7-.15 1.3-.4 1.9.6-.25 1.2-.4 1.9-.4 2.2 0 4 1.5 4 4s-1.8 4-4 4c-.7 0-1.3-.15-1.9-.4.25.6.4 1.2.4 1.9 0 2.2-1.5 4-4 4s-4-1.8-4-4c0-.7.15-1.3.4-1.9-.6.25-1.2.4-1.9.4-2.2 0-4-1.5-4-4s1.8-4 4-4c.7 0 1.3.15 1.9.4-.25-.6-.4-1.2-.4-1.9 0-2.2 1.5-4 4-4z"/><circle cx="12" cy="12" r="2.4"/></svg>8/8</span>
-                    <span class="lp-chip lp-chip--points"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.chipPoints">+5 积分</span></span>
+                    <div class="lp-hero-frame"><img src="assets/flower-card.png" data-img-zh="assets/flower-card.png" data-img-en="assets/flower-card-en.png" alt="成长之花：8 大素养成长总览" fetchpriority="high"></div>
+                    <div class="lp-chip-row">
+                        <span class="lp-badge-chip b1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.chipPetals">8/8 花瓣点亮</span></span>
+                        <span class="lp-badge-chip b2"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--lp-candy)" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.chipPoints">+5 积分</span></span>
+                    </div>
                 </div>
             </div>
+
             <div class="lp-stats">
-                <div class="lp-stat"><b>70<em>+</em></b><span data-i18n="land.statTemplates">个目标模板</span></div>
-                <div class="lp-stat"><b>8</b><span data-i18n="land.statDims">大素养维度</span></div>
-                <div class="lp-stat"><b>19</b><span data-i18n="land.statBadges">枚成长徽章</span></div>
-                <div class="lp-stat"><b><em data-i18n="land.statFreeN">¥0</em></b><span data-i18n="land.statFree">永久免费</span></div>
+                <div class="lp-stat lp-reveal"><b>70<em>+</em></b><span data-i18n="land.statTemplates">个目标模板</span></div>
+                <div class="lp-stat lp-reveal"><b>8</b><span data-i18n="land.statDims">大素养维度</span></div>
+                <div class="lp-stat lp-reveal"><b>19</b><span data-i18n="land.statBadges">枚成长徽章</span></div>
+                <div class="lp-stat lp-reveal"><b style="color:var(--lp-candy-ink)"><em data-i18n="land.statFreeN">¥0</em></b><span data-i18n="land.statFree">永久免费</span></div>
             </div>
         </section>
 
-        <!-- ── 成长之花：浅色产品实证段 ── -->
-        <section class="lp-flower">
-            <div class="lp-wrap lp-flower-grid">
-                <div class="lp-reveal">
-                    <span class="lp-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c2.5 0 4 1.8 4 4 0 .7-.15 1.3-.4 1.9.6-.25 1.2-.4 1.9-.4 2.2 0 4 1.5 4 4s-1.8 4-4 4c-.7 0-1.3-.15-1.9-.4.25.6.4 1.2.4 1.9 0 2.2-1.5 4-4 4s-4-1.8-4-4c0-.7.15-1.3.4-1.9-.6.25-1.2.4-1.9.4-2.2 0-4-1.5-4-4s1.8-4 4-4c.7 0 1.3.15 1.9.4-.25-.6-.4-1.2-.4-1.9 0-2.2 1.5-4 4-4z"/><circle cx="12" cy="12" r="2.4"/></svg><span data-i18n="land.flowerEyebrow">成长之花</span></span>
+        <!-- ── 成长之花：浅暖段 ── -->
+        <section class="lp-wrap lp-section">
+            <div class="lp-flower-band lp-reveal">
+                <div class="txt">
+                    <span class="lp-kicker" data-i18n="land.flowerEyebrow">成长之花</span>
                     <h2 data-i18n="land.flowerTitle">每一次打卡，都让花多开一瓣</h2>
-                    <p data-i18n="land.flowerLead">8 大素养对应 8 片花瓣，孩子在哪个方向努力，哪片花瓣就会生长。</p>
+                    <p data-i18n="land.flowerLead">8 大素养对应 8 片花瓣：自驱、理财、共情、社交、规划、抗挫、健康、审美。孩子在哪个方向努力，哪片花瓣就会生长——成长的样子，一眼可见。</p>
                 </div>
-                <div class="lp-reveal">
-                    <img class="lp-flower-shot" src="assets/flower-closeup.png" data-img-zh="assets/flower-closeup.png" data-img-en="assets/flower-closeup-en.png" alt="成长之花：8 大素养花瓣全开" loading="lazy">
-                </div>
+                <div class="pic"><img src="assets/flower-closeup.png" data-img-zh="assets/flower-closeup.png" data-img-en="assets/flower-closeup-en.png" alt="成长之花：8 大素养花瓣全开"></div>
             </div>
         </section>
 
         <!-- ── 三步上手 ── -->
-        <section class="lp-section lp-wrap" id="how">
-            <div class="lp-head lp-reveal">
+        <section class="lp-wrap lp-section" id="how">
+            <div class="lp-sec-head lp-reveal">
                 <h2 data-i18n="land.howTitle">三步上手</h2>
                 <p data-i18n="land.howIntro">不用看说明书：定好目标，每天点一下打卡，攒够了就去换心愿。</p>
             </div>
             <div class="lp-steps">
-                <div class="lp-step lp-reveal">
-                    <div class="lp-step-body"><b data-i18n="land.step1T">定目标</b><span data-i18n="land.step1D">70+ 目标模板，1 分钟设定</span></div>
-                </div>
-                <div class="lp-step lp-reveal">
-                    <div class="lp-step-body"><b data-i18n="land.step2T">每日打卡</b><span data-i18n="land.step2D">坚持挣积分，点亮成长之花</span></div>
-                </div>
-                <div class="lp-step lp-reveal">
-                    <div class="lp-step-body"><b data-i18n="land.step3T">兑换愿望</b><span data-i18n="land.step3D">积分换心愿，动力看得见</span></div>
-                </div>
+                <div class="lp-step lp-reveal"><div class="num">1</div><b data-i18n="land.stepTitle1">定目标</b><span data-i18n="land.step1D">70+ 目标模板，1 分钟设定</span></div>
+                <div class="lp-step lp-reveal"><div class="num">2</div><b data-i18n="land.stepTitle2">每日打卡</b><span data-i18n="land.step2D">坚持挣积分，点亮成长之花</span></div>
+                <div class="lp-step lp-reveal"><div class="num">3</div><b data-i18n="land.stepTitle3">兑换愿望</b><span data-i18n="land.step3D">积分换心愿，动力看得见</span></div>
             </div>
         </section>
 
-        <!-- ── 功能 ── -->
-        <section class="lp-section lp-wrap" id="features">
-            <div class="lp-head lp-reveal">
-                <h2 data-i18n="land.featTitle">为什么家长喜欢它</h2>
-                <p data-i18n="land.featIntro">不只是积分表：成长之花让孩子看见自己的模样。</p>
+        <!-- ── 打卡日历实证 ── -->
+        <section class="lp-wrap lp-section">
+            <div class="lp-sec-head lp-reveal">
+                <h2 data-i18n="land.stickTitle">坚持，看得见</h2>
+                <p data-i18n="land.stickIntro">每一次打卡都落在月历上：绿色是挣来的分，靛蓝是点过的到。一个月回头看看，全是孩子自己攒下的足迹。</p>
             </div>
-            <div class="lp-feats">
-                <div class="lp-shot-card lp-reveal">
-                    <img src="assets/flower-card.png" data-img-zh="assets/flower-card.png" data-img-en="assets/flower-card-en.png" alt="成长之花：8 大素养花瓣图" loading="lazy">
-                    <div class="lp-shot-body"><b data-i18n="land.feat1T">成长之花</b><span data-i18n="land.feat1D">8 大素养玫瑰图，成长一眼可见</span></div>
-                </div>
-                <div class="lp-shot-card lp-reveal">
-                    <img src="assets/shot-calendar.png" data-img-zh="assets/shot-calendar.png" data-img-en="assets/shot-calendar-en.png" alt="打卡日历：每日坚持轨迹" loading="lazy">
-                    <div class="lp-shot-body"><b data-i18n="land.feat3T">打卡日历</b><span data-i18n="land.feat3D">坚持轨迹可视化，月度回顾</span></div>
-                </div>
+            <div class="lp-shot lp-reveal">
+                <img src="assets/shot-calendar.png" data-img-zh="assets/shot-calendar.png" data-img-en="assets/shot-calendar-en.png" alt="打卡日历：每日坚持轨迹">
+                <div class="lp-shot-cap"><b data-i18n="land.stickCapT">打卡日历</b><span data-i18n="land.stickCapD">坚持轨迹可视化，月度回顾</span></div>
             </div>
-            <p class="lp-feat-more lp-reveal" data-i18n="land.featMore">另有 18 枚成长徽章、全家共同记录，等你和孩子一起解锁。</p>
         </section>
 
         <!-- ── FAQ ── -->
-        <section class="lp-section lp-wrap" id="faq">
-            <div class="lp-head lp-reveal">
+        <section class="lp-wrap lp-section" id="faq">
+            <div class="lp-sec-head lp-reveal">
                 <h2 data-i18n="land.faqTitle">常见问题</h2>
                 <p data-i18n="land.faqIntro">家长最常问的五个问题，都在这里。</p>
             </div>
@@ -330,7 +340,7 @@
             <div class="lp-final lp-reveal">
                 <h2 data-i18n="land.footerNote">孩子的好习惯，从每天一次打卡开始</h2>
                 <p data-i18n="land.freeBanner">现在完全免费 —— 无广告、无内购、孩子界面零干扰</p>
-                <a class="lp-btn lp-btn--primary" href="login.html?mode=register" data-i18n="land.freeCta">免费开始 →</a>
+                <a class="lp-btn lp-big lp-candy" href="login.html?mode=register" data-i18n="land.freeCta">免费开始 →</a>
             </div>
         </section>
 
@@ -346,22 +356,20 @@
                     <a href="kids-points-chart-guide.html" data-zh="kids-points-chart-guide.html" data-en="kids-points-chart-guide-en.html">儿童积分表指南</a>
                     <a href="login.html">登录</a>
                 </div>
-                <p>Star Rewards · stellar.gaocaihk.com</p>
+                <p style="margin:0">Star Rewards · stellar.gaocaihk.com</p>
             </div>
         </footer>
     </main>
 
     <script src="api/api-client.js?v=32"></script>
-    <script src="i18n.js?v=91"></script>
+    <script src="i18n.js?v=94"></script>
     <script>
         (function () {
-            // 关键：首屏必须先用 initLanguage() 把 currentLanguage 与存储语言对齐，
-            // 否则正文(updateLanguageUI 读 currentLanguage) 与 图片/选择器(getLanguage 读 localStorage)
-            // 会分裂成「中文正文 + 英文图/选择器」的不一致
+            // 首屏先对齐语言，避免「中文正文 + 英文图」分裂
             if (typeof initLanguage === 'function') initLanguage();
             var sel = document.getElementById('language-selector');
 
-            // 产品截图按语言切换（中英各一套素材；hero 插画无文字，不分语言）
+            // 产品截图按语言切换（中英各一套素材）
             function swapLangImgs(lang) {
                 var en = lang === 'en';
                 document.querySelectorAll('img[data-img-zh]').forEach(function (img) {
@@ -369,7 +377,7 @@
                     if (next && img.getAttribute('src') !== next) img.src = next;
                 });
             }
-            // 页脚教育专栏链接：按语言切换中英文版本（2026-09-13 引流入口补全）
+            // 页脚教育专栏链接：按语言切换中英文版本
             function swapFooterLang(lang) {
                 var en = lang === 'en';
                 document.querySelectorAll('.lp-footer-links a[data-en]').forEach(function (a) {
@@ -395,6 +403,25 @@
                     _api.track('view_landing', { page: 'landing.html' });
                 }
             } catch (e) {}
+
+            // 可玩演示：点行为 chip → 分数增加 + 星星跳出；done 态防重复刷分
+            var score = 0, scoreEl = document.getElementById('lp-score');
+            document.querySelectorAll('.lp-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    if (chip.classList.contains('done')) return;
+                    chip.classList.add('done');
+                    score += parseInt(chip.dataset.pts, 10);
+                    var suffix = (typeof getLanguage === 'function' && getLanguage() === 'en') ? ' pts' : ' 分';
+                    scoreEl.textContent = score + suffix;
+                    scoreEl.classList.add('bump');
+                    setTimeout(function () { scoreEl.classList.remove('bump'); }, 140);
+                    var pop = document.createElement('span');
+                    pop.className = 'lp-pop'; pop.textContent = '+' + chip.dataset.pts;
+                    scoreEl.appendChild(pop);
+                    setTimeout(function () { pop.remove(); }, 900);
+                });
+            });
+
             // 入场渐显（reduced-motion 由 CSS 兜底）
             if ('IntersectionObserver' in window) {
                 var io = new IntersectionObserver(function (entries) {

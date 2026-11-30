@@ -1,5 +1,5 @@
 // Service Worker 文件
-const CACHE_NAME = 'star-rewards-v182';
+const CACHE_NAME = 'star-rewards-v183';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -36,7 +36,7 @@ const urlsToCache = [
   '/poster-bg.png?v=2',
   '/qrcode-generator.js?v=1',
   '/login.js?v=16',
-  '/i18n.js?v=93',
+  '/i18n.js?v=94',
   '/utils.js?v=1',
   '/api/api-client.js?v=33',
   '/themes.js?v=1',
