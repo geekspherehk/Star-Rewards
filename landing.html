@@ -74,37 +74,41 @@
         .lp-free-list li{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:var(--lp-ink2);background:transparent;border:0;box-shadow:none;padding:0;margin:0}
         .lp-free-list svg{width:18px;height:18px;color:var(--lp-mint);flex:0 0 auto}
 
-        /* 可玩的打卡演示 —— 签名交互 */
-        .lp-demo{
-            margin-top:34px;background:var(--lp-card);border:2px solid var(--lp-line);
-            border-radius:var(--lp-r-lg);padding:22px 24px;max-width:480px;
-            box-shadow:0 10px 30px rgba(108,92,231,.08);
+        /* 可玩打卡演示 —— 首屏右栏主角（签名交互） */
+        .lp-demo-card{
+            background:var(--lp-card);border:2px solid var(--lp-line);
+            border-radius:var(--lp-r-xl);padding:26px;max-width:520px;
+            box-shadow:0 24px 60px rgba(108,92,231,.14);
         }
-        .lp-demo-title{font-weight:800;font-size:.95rem;color:var(--lp-ink2);display:flex;align-items:center;gap:8px;margin-bottom:14px}
-        .lp-demo-title .dot{width:9px;height:9px;border-radius:50%;background:var(--lp-mint);animation:lp-pulse 1.6s infinite}
+        .lp-demo-head{font-weight:800;font-size:1rem;color:var(--lp-ink2);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+        .lp-demo-head .dot{width:9px;height:9px;border-radius:50%;background:var(--lp-mint);animation:lp-pulse 1.6s infinite}
         @keyframes lp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-        .lp-demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        .lp-task{display:flex;align-items:center;gap:14px;background:var(--lp-paper);border:2px solid var(--lp-line);border-radius:18px;padding:12px 14px;margin-bottom:10px;transition:border-color .2s,background .2s}
+        .lp-task .t-ico{width:38px;height:38px;border-radius:12px;background:var(--lp-brand-soft);color:var(--lp-brand);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+        .lp-task .t-ico svg{width:20px;height:20px}
+        .lp-task .t-name{font-weight:800;font-size:1.02rem;flex:1}
+        .lp-task .t-btn{
+            width:44px;height:44px;border-radius:50%;cursor:pointer;flex:0 0 auto;
+            background:#fff;border:2px solid var(--lp-line);box-shadow:0 4px 0 var(--lp-line);
+            display:flex;align-items:center;justify-content:center;color:var(--lp-brand);
+            font-family:inherit;transition:transform .08s,box-shadow .08s,background .2s,border-color .2s;
+        }
+        .lp-task .t-btn svg{width:20px;height:20px}
+        .lp-task .t-btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--lp-line)}
+        .lp-task.done{border-color:var(--lp-mint);background:var(--lp-mint-soft)}
+        .lp-task.done .t-btn{background:var(--lp-mint);border-color:var(--lp-mint);color:#fff;box-shadow:0 4px 0 #15895E}
+        .lp-demo-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+        .lp-petals{display:flex;gap:10px}
+        .lp-petal{width:15px;height:15px;border-radius:50% 50% 50% 0;background:var(--lp-line);transform:rotate(-45deg);transition:background .3s ease,transform .3s ease}
+        .lp-petal.lit{background:var(--lp-candy);transform:rotate(-45deg) scale(1.18)}
         .lp-demo-score{
-            margin-left:auto;background:var(--lp-candy-soft);color:var(--lp-candy-ink);
-            font-weight:800;font-size:1.05rem;padding:9px 18px;border-radius:999px;
-            position:relative;min-width:72px;text-align:center;transition:transform .12s ease;
+            background:var(--lp-candy-soft);color:var(--lp-candy-ink);
+            font-weight:800;font-size:1.1rem;padding:9px 20px;border-radius:999px;
+            position:relative;min-width:80px;text-align:center;transition:transform .12s ease;
         }
         .lp-demo-score.bump{transform:scale(1.12)}
-        .lp-chip{
-            font-family:inherit;font-weight:800;font-size:1rem;color:var(--lp-ink);
-            background:var(--lp-paper);border:2px solid var(--lp-line);cursor:pointer;
-            padding:12px 20px;border-radius:18px;width:auto; /* 覆盖移动端全局 button{width:100%} */
-            box-shadow:0 4px 0 var(--lp-line);
-            transition:transform .08s,box-shadow .08s,border-color .15s;
-            display:inline-flex;align-items:center;gap:8px;
-        }
-        .lp-chip:hover{border-color:var(--lp-brand)}
-        .lp-chip:active{transform:translateY(4px);box-shadow:0 0 0 var(--lp-line)}
-        .lp-chip.done{border-color:var(--lp-mint);color:var(--lp-mint)}
-        .lp-chip.done svg{color:var(--lp-mint)}
-        .lp-chip svg{width:18px;height:18px;color:var(--lp-brand);flex:0 0 auto}
         .lp-pop{
-            position:absolute;right:10px;top:-6px;font-weight:800;color:var(--lp-candy-ink);
+            position:absolute;right:12px;top:-8px;font-weight:800;color:var(--lp-candy-ink);
             pointer-events:none;animation:lp-rise .9s ease forwards;font-size:1rem;
         }
         @keyframes lp-rise{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
@@ -205,7 +209,7 @@
         /* 入场 */
         .lp-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
         .lp-reveal.is-in{opacity:1;transform:none}
-        @media (prefers-reduced-motion:reduce){.lp-reveal{opacity:1;transform:none;transition:none}.lp-badge-chip,.lp-demo-title .dot{animation:none}}
+        @media (prefers-reduced-motion:reduce){.lp-reveal{opacity:1;transform:none;transition:none}.lp-badge-chip,.lp-demo-head .dot{animation:none}}
 
         @media (min-width:860px){
             .lp-hero-grid{grid-template-columns:1.02fr .98fr}
@@ -253,21 +257,20 @@
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree2">家长共同记录</span></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="land.heroFree3">浏览器直接用，无需安装</span></li>
                     </ul>
+                </div>
 
-                    <!-- 签名交互：可玩的打卡演示 -->
-                    <div class="lp-demo" id="demo">
-                        <div class="lp-demo-title"><span class="dot"></span><span data-i18n="land.demoTitle">试一下：点一个今天做到的事</span></div>
-                        <div class="lp-demo-row">
-                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg><span data-i18n="land.demo1">主动整理书包</span></button>
-                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="land.demo2">自主阅读 20 分钟</span></button>
-                            <button class="lp-chip" type="button" data-pts="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg><span data-i18n="land.demo3">自己收拾玩具</span></button>
+                <!-- 首屏主角：可试玩的产品小样（点打卡键 → 花瓣点亮 + 积分跳出） -->
+                <div class="lp-hero-visual">
+                    <div class="lp-demo-card">
+                        <div class="lp-demo-head"><span class="dot"></span><span id="lp-demo-title" data-i18n="land.demoTitle">试一下：点一个今天做到的事</span></div>
+                        <div class="lp-task"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg></span><span class="t-name" data-i18n="land.demo1">主动整理书包</span><button class="t-btn" type="button" data-pts="5" aria-label="check in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button></div>
+                        <div class="lp-task"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="t-name" data-i18n="land.demo2">自主阅读 20 分钟</span><button class="t-btn" type="button" data-pts="5" aria-label="check in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button></div>
+                        <div class="lp-task"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span><span class="t-name" data-i18n="land.demo3">自己收拾玩具</span><button class="t-btn" type="button" data-pts="5" aria-label="check in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button></div>
+                        <div class="lp-demo-foot">
+                            <div class="lp-petals" aria-hidden="true"><span class="lp-petal"></span><span class="lp-petal"></span><span class="lp-petal"></span></div>
                             <span class="lp-demo-score" id="lp-score" data-i18n="land.demoScore0">0 分</span>
                         </div>
                     </div>
-                </div>
-
-                <div class="lp-hero-visual">
-                    <div class="lp-hero-frame"><img src="assets/flower-card.png" data-img-zh="assets/flower-card.png" data-img-en="assets/flower-card-en.png" alt="成长之花：8 大素养成长总览" fetchpriority="high"></div>
                     <div class="lp-chip-row">
                         <span class="lp-badge-chip b1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.chipPetals">8/8 花瓣点亮</span></span>
                         <span class="lp-badge-chip b2"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--lp-candy)" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.15 6.8L12 17.3l-5.9 3.2 1.15-6.8L2.5 9.3l6.6-1.04z"/></svg><span data-i18n="land.chipPoints">+5 积分</span></span>
@@ -291,7 +294,7 @@
                     <h2 data-i18n="land.flowerTitle">每一次打卡，都让花多开一瓣</h2>
                     <p data-i18n="land.flowerLead">8 大素养对应 8 片花瓣：自驱、理财、共情、社交、规划、抗挫、健康、审美。孩子在哪个方向努力，哪片花瓣就会生长——成长的样子，一眼可见。</p>
                 </div>
-                <div class="pic"><img src="assets/flower-closeup.png" data-img-zh="assets/flower-closeup.png" data-img-en="assets/flower-closeup-en.png" alt="成长之花：8 大素养花瓣全开"></div>
+                <div class="pic"><img src="assets/flower-card.png" data-img-zh="assets/flower-card.png" data-img-en="assets/flower-card-en.png" alt="成长之花：8 大素养成长总览"></div>
             </div>
         </section>
 
@@ -404,21 +407,31 @@
                 }
             } catch (e) {}
 
-            // 可玩演示：点行为 chip → 分数增加 + 星星跳出；done 态防重复刷分
+            // 可玩演示：点打卡键 → 花瓣点亮 + 积分跳出；全点亮换标题
             var score = 0, scoreEl = document.getElementById('lp-score');
-            document.querySelectorAll('.lp-chip').forEach(function (chip) {
-                chip.addEventListener('click', function () {
-                    if (chip.classList.contains('done')) return;
-                    chip.classList.add('done');
-                    score += parseInt(chip.dataset.pts, 10);
+            var petals = document.querySelectorAll('.lp-petal');
+            var titleEl = document.getElementById('lp-demo-title');
+            var tasks = document.querySelectorAll('.lp-task');
+            document.querySelectorAll('.lp-task .t-btn').forEach(function (btn, i) {
+                btn.addEventListener('click', function () {
+                    var task = btn.closest('.lp-task');
+                    if (task.classList.contains('done')) return;
+                    task.classList.add('done');
+                    if (petals[i]) petals[i].classList.add('lit');
+                    score += parseInt(btn.dataset.pts, 10);
                     var suffix = (typeof getLanguage === 'function' && getLanguage() === 'en') ? ' pts' : ' 分';
                     scoreEl.textContent = score + suffix;
                     scoreEl.classList.add('bump');
                     setTimeout(function () { scoreEl.classList.remove('bump'); }, 140);
                     var pop = document.createElement('span');
-                    pop.className = 'lp-pop'; pop.textContent = '+' + chip.dataset.pts;
+                    pop.className = 'lp-pop'; pop.textContent = '+' + btn.dataset.pts;
                     scoreEl.appendChild(pop);
                     setTimeout(function () { pop.remove(); }, 900);
+                    if (typeof t === 'function') {
+                        var doneTxt = t('land.demoDone');
+                        var doneCount = document.querySelectorAll('.lp-task.done').length;
+                        if (doneTxt !== 'land.demoDone' && doneCount === tasks.length && titleEl) titleEl.textContent = doneTxt;
+                    }
                 });
             });
 
